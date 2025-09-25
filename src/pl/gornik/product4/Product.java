@@ -12,18 +12,9 @@ class Product {
             String name,
             String category,
             double price) {
-        String resultName = name;
-        if (name.length() > 5) this.name = name.substring(0, 5);
-        else if (name.length() < 5) {
-            for (int i = 0; i < 5 - name.length(); i++) {
-                resultName += "x";
-            }
-            this.name = resultName;
-        }
-        else this.name = name;
+        this.name = getCorrectName(name);
         this.category = category;
-        if (price < 0) this.price = 0.00;
-        else this.price = price;
+        this.price = getValidPrice(price);
         this.id = counter;
         counter++;
     }
@@ -34,8 +25,29 @@ class Product {
             double price,
             int amount) {
         this(name, category, price);
-        if (amount < 0) this.amount = 0;
-        else this.amount = amount;
+        this.amount = getValidAmount(amount);
+    }
+
+    private String getCorrectName(String name) {
+        String result = name;
+        if (name.length() > 5) return name.substring(0, 5);
+        else if (name.length() < 5) {
+            for (int i = 0; i < 5 - name.length(); i++) {
+                result += "x";
+            }
+            return result;
+        }
+        else return result;
+    }
+
+    private double getValidPrice(double price) {
+        if (price < 0) return 0.00;
+        else return price;
+    }
+
+    private int getValidAmount(int amount) {
+        if (amount < 0) return 0;
+        else return amount;
     }
 
     @Override
