@@ -1,4 +1,4 @@
-package pl.gornik.product;
+package pl.gornik.product1;
 
 public class Main {
     public static void main(String[] args) {
@@ -11,11 +11,5 @@ public class Main {
 
         Product secondProduct = new Product();
         System.out.println(secondProduct);
-
-        Product2 product2 = new Product2("Butter", "Dairy", 4.99, 10);
-        System.out.println(product2);
-
-        Product2 secondProduct2 = new Product2(product2);
-        System.out.println(secondProduct2);
     }
 }

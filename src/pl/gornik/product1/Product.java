@@ -1,35 +1,22 @@
-package pl.gornik.product;
+package pl.gornik.product1;
 
-public class Product2 {
+class Product {
     private String name;
     private String category;
     private double price;
     private int amount;
 
-    public Product2(
+    public Product() {}
+
+    public Product(
             String name,
             String category,
             double price,
             int amount) {
-        this(name, category);
-        this.price = price;
-        this.amount = amount;
-        System.out.println("Działa 4 argumentowy!");
-    }
-
-    public Product2(String name, String category) {
         this.name = name;
         this.category = category;
-        System.out.println("Działa 2 argumentowy!");
-    }
-
-    public Product2(Product2 product2) {
-        this(
-                product2.getName(),
-                product2.getCategory(),
-                product2.getPrice(),
-                product2.getAmount());
-        System.out.println("Działa konstruktor kopiujący");
+        this.price = price;
+        this.amount = amount;
     }
 
     public String getName() {
